@@ -32,7 +32,7 @@ Every simulated year must be present. Years outside the simulation are ignored a
 
 The leaf-conductance factor $1.4 - 0.4\,\mathrm{CO_2}/330$ is evaluated with CO2 limited to $[330, 660]$ ppmv, the range for which the relation was derived. Without the upper limit the factor reaches zero at 1155 ppmv and becomes negative above it, which high-emission scenarios approach. The radiation-use-efficiency curve is applied for CO2 above 330 ppmv, as in stock SWAT, and saturates on its own. CO2 affects evapotranspiration only when Penman-Monteith is selected (`IPET = 1`), and it also lowers the alfalfa reference PET, so SWAT PET is not comparable with an FAO-56 reference ET under rising CO2.
 
-`data/co2.csv` is the series used in the thesis. Its values match the CMIP5 RCP4.5 concentration pathway (historical to 2005, RCP4.5 to 2500, stabilising at 542.96 ppmv). TODO-[confirm source and add the citation of the RCP concentration data].
+`data/co2.csv` is the series used with the 2017 code: global-mean CO2 from the CMIP5 RCP concentration data set (Meinshausen et al., 2011), historical values to 2005 followed by RCP4.5 to 2500 (538.36 ppmv in 2100, stabilising at 542.96 ppmv). Being a global mean it runs about 0.5 to 1.2 ppmv below the Mauna Loa annual means of the NOAA Global Monitoring Laboratory, which are the usual observational alternative for historical runs. Replace the file with any other series in the same format, for example SSP concentrations or Mauna Loa observations.
 
 ## Build
 
@@ -62,10 +62,14 @@ Essenfelder, A. H., Pérez-Blanco, C. D., Mayer, A. S. (2018). Rationalizing sys
 
 ## Licence
 
-The original SWAT2012 source code was developed by the USDA Agricultural Research Service and Texas A&M AgriLife Research and is distributed by them as public-domain software. TODO-[confirm the distribution terms of SWAT2012]. The modifications in this repository are © 2015-2026 Arthur Hrast Essenfelder and are released under the GNU Lesser General Public License, version 2.1 or (at your option) any later version, the licence used by SWAT+. See [LICENSE](LICENSE).
+The base code is SWAT2012 revision 664, developed by the USDA Agricultural Research Service and Texas A&M AgriLife Research and distributed with its source code at [swat.tamu.edu](https://swat.tamu.edu/software/swat/). It is published there without an explicit licence, and its terms are those set by its developers. The GNU Lesser General Public License applies only to the modifications. The modifications in this repository are © 2015-2026 Arthur Hrast Essenfelder and are released under the GNU Lesser General Public License, version 2.1 or (at your option) any later version, the licence used by SWAT+. See [LICENSE](LICENSE).
 
 ## References
 
 Easterling, W. E., Rosenberg, N. J., McKenney, M. S., Jones, C. A., Dyke, P. T., Williams, J. R. (1992). Preparing the erosion productivity impact calculator (EPIC) model to simulate crop response to climate change and the direct effects of CO2. *Agricultural and Forest Meteorology*, 59, 17-34. https://doi.org/10.1016/0168-1923(92)90084-H
 
 Stockle, C. O., Williams, J. R., Rosenberg, N. J., Jones, C. A. (1992). A method for estimating the direct and climatic effects of rising atmospheric carbon dioxide on growth and yield of crops: Part I. Modification of the EPIC model for climate change analysis. *Agricultural Systems*, 38, 225-238. https://doi.org/10.1016/0308-521X(92)90067-X
+
+Meinshausen, M., Smith, S. J., Calvin, K., et al. (2011). The RCP greenhouse gas concentrations and their extensions from 1765 to 2300. *Climatic Change*, 109, 213-241. https://doi.org/10.1007/s10584-011-0156-z
+
+NOAA Global Monitoring Laboratory. Mauna Loa CO2 annual mean data (data before April 1974 from C. D. Keeling, Scripps Institution of Oceanography). https://gml.noaa.gov/ccgg/trends/ (cite the version and access date used).
