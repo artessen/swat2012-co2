@@ -226,7 +226,7 @@
            rv = 0.
            rc = 0.
            rv = 114. / (u10(j) * (170./1000.)**0.2)
-           rc = 49. / (1.4 - 0.4 * co2(hru_sub(j)) / 330.)
+           rc = 49. / (1.4 - 0.4 * co2(curyr) / 330.)                   !!Modified by Arthur Hrast Essenfelder, 06/10/15
            pet_day = (dlt * rn_pet + gma * rho * vpd / rv) /            
      &                               (xl * (dlt + gma * (1. + rc / rv)))
 
@@ -292,7 +292,8 @@
             !! calculate canopy resistance
             rc = 1. / gsi_adj                    !single leaf resistance
             rc = rc / (0.5 * (laiday(j) + 0.01)                         
-     &                           * (1.4 - 0.4 * co2(hru_sub(j)) / 330.))
+     &                           * (1.4 - 0.4 * co2(curyr) / 330.))     !!Modified by Arthur Hrast Essenfelder, 06/10/15
+                                                                        !!to account for CO2 fertilizer effect due to climate change
 
             !! calculate maximum plant ET
             ep_max = (dlt * rn + gma * rho * vpd / rv) /                

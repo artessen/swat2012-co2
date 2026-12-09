@@ -1,4 +1,4 @@
-      include 'modparm.f'
+!!    include 'modparm.f'
       program main
 !!    this is the main program that reads input, calls the main simulation
 !!    model, and writes output.
@@ -60,6 +60,7 @@
       call getallo
       call allocate_parms
       call readfile
+      call readco2                                                      !!Added by Arthur Hrast Essenfelder, 06/10/15
       call readbsn
       call readwwq
       if (fcstyr > 0 .and. fcstday > 0) call readfcst

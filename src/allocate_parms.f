@@ -349,10 +349,13 @@
 !!    arrays which contain data related to subbasins
       allocate (ch_revap(mxsubch)) 
       allocate (cncoef_sub(msub))
-      allocate (co2(msub))
+      !!allocate (co2(msub))                                            !!Removed by Arthur Hrast Essenfelder, 06/10/15
       allocate (daylmn(msub))
       allocate (drydep_no3(msub))
       allocate (drydep_nh4(msub))
+      
+!!    array to account for atmospheric CO2 conc. for each year
+      allocate (co2(myr))                                               !!Added by Arthur Hrast Essenfelder, 06/10/15
       
 !!!   atmospheric deposition by month
       allocate (rcn_mo(motot,msub))

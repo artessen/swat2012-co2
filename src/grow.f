@@ -191,9 +191,9 @@
 
           !! adjust radiation-use efficiency for CO2
           beadj = 0.
-          if (co2(hru_sub(j)) > 330.) then
-            beadj = 100. * co2(hru_sub(j)) / (co2(hru_sub(j)) +         
-     &              Exp(wac21(idp) - co2(hru_sub(j)) * wac22(idp)))     
+          if (co2(curyr) > 330.) then                                   !!Modified by Arthur Hrast Essenfelder, 06/10/15
+            beadj = 100. * co2(curyr) / (co2(curyr) +                   !!to account for CO2 fertilizer effect due to climate change
+     &              Exp(wac21(idp) - co2(curyr) * wac22(idp)))       
           else
             beadj = bio_e(idp)
           end if
@@ -332,7 +332,7 @@
 	  else                                                                             !! Modified by Cibin to include DLAI>1
 		if (dlai(idp) > 1.) then
 		 if (phuacc(j) > dlai(idp)) then
-            laiday(j) = olai(j) * (1. - (phuacc(j) - dlai(idp)) /             &        !! Modified by Cibin to include DLAI>1
+            laiday(j) = olai(j) * (1. - (phuacc(j) - dlai(idp)) /                    !! Modified by Cibin to include DLAI>1
      &                               (1.2 - dlai(idp)))								   !! Modified by Cibin to include DLAI>1
 	     endif
 	    endif
