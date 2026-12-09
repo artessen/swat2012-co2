@@ -213,7 +213,7 @@
           endif
         endif
       endif
-      read (101,*)                                                      !!Modified by Arthur Hrast Essenfelder, 06/10/15
+      read (101,*) co2sub(i)    !! used only when co2.csv is absent
       read (101,5100) titldum
       read (101,5200) (rfinc(i,mon),mon = 1,6)
       read (101,5100) titldum
@@ -405,7 +405,7 @@
       endif
 
       if (fcst_reg(i) <= 0.) fcst_reg(i) = 1
-      !!if (co2(i) <= 0.) co2(i) = 330.                                 !!Removed by Arthur Hrast Essenfelder, 01/10/15
+      if (co2sub(i) <= 0.) co2sub(i) = 330.
       if (ch_s(1,i) <= 0.) ch_s(1,i) = .0001
       if (ch_n(1,i) <= 0.005) ch_n(1,i) = 0.005
       if (ch_n(1,i) >= 0.70) ch_n(1,i) = 0.70

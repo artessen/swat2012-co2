@@ -158,6 +158,7 @@
       integer :: j
       real :: delg, par, ruedecl, beadj, reg, f, ff, deltalai
       real :: laimax, rto
+      real :: co2now, xco2
 
       j = 0
       j = ihru
@@ -191,9 +192,10 @@
 
           !! adjust radiation-use efficiency for CO2
           beadj = 0.
-          if (co2(curyr) > 330.) then                                   !!Modified by Arthur Hrast Essenfelder, 06/10/15
-            beadj = 100. * co2(curyr) / (co2(curyr) +                   !!to account for CO2 fertilizer effect due to climate change
-     &              Exp(wac21(idp) - co2(curyr) * wac22(idp)))       
+          xco2 = co2now(j)
+          if (xco2 > 330.) then                                         !!Modified by Arthur Hrast Essenfelder, 06/10/15
+            beadj = 100. * xco2 / (xco2 +                               !!to account for CO2 fertilizer effect due to climate change
+     &              Exp(wac21(idp) - xco2 * wac22(idp)))       
           else
             beadj = bio_e(idp)
           end if

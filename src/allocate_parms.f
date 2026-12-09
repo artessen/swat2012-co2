@@ -356,6 +356,7 @@
       
 !!    array to account for atmospheric CO2 conc. for each year
       allocate (co2(myr))                                               !!Added by Arthur Hrast Essenfelder, 06/10/15
+      allocate (co2sub(msub))   !! per-subbasin CO2 from .sub, used when co2.csv is absent
       
 !!!   atmospheric deposition by month
       allocate (rcn_mo(motot,msub))

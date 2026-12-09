@@ -107,6 +107,9 @@
 	  real :: drain_co_bsn, pc_bsn, latksatf_bsn 
 !    Drainmod tile equations  01/2006
       integer :: i_subhw, imgt, idlast, iwtr, ifrttyp, mo_atmo, mo_atmo1
+      integer :: ico2file
+      real :: co2_gl_max
+      real, dimension (:), allocatable :: co2sub
       integer :: ifirstatmo, iyr_atmo, iyr_atmo1, matmo
       integer :: mrg, mch, mcr, mpdb, mcrdb, mfdb, mhru, mhyd, mfcst
       integer :: mnr, myr, mcut, mgr, msubo, mrcho, isubwq, ffcst

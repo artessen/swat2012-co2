@@ -100,6 +100,7 @@
       real :: tk, pb, gma, xl, ea, ed, dlt, ramm, ralb1, ralb, xx
       real :: rbo, rto, rn, uzz, zz, zom, zov, rv, rn_pet, fvpd
       real :: rc, rho, rout, d, chz, gsi_adj, pet_alpha
+      real :: co2now, co2gl
 
       !! initialize local variables
       j = 0
@@ -226,7 +227,11 @@
            rv = 0.
            rc = 0.
            rv = 114. / (u10(j) * (170./1000.)**0.2)
-           rc = 49. / (1.4 - 0.4 * co2(curyr) / 330.)                   !!Modified by Arthur Hrast Essenfelder, 06/10/15
+           !! CO2 used in the leaf-conductance term, limited to the range of
+           !! validity of the relation (330 to co2_gl_max ppmv). Without the
+           !! upper limit the factor reaches zero at 1155 ppmv.
+           co2gl = Max(330., Min(co2_gl_max, co2now(j)))
+           rc = 49. / (1.4 - 0.4 * co2gl / 330.)                        !!Modified by Arthur Hrast Essenfelder, 06/10/15
            pet_day = (dlt * rn_pet + gma * rho * vpd / rv) /            
      &                               (xl * (dlt + gma * (1. + rc / rv)))
 
@@ -292,7 +297,7 @@
             !! calculate canopy resistance
             rc = 1. / gsi_adj                    !single leaf resistance
             rc = rc / (0.5 * (laiday(j) + 0.01)                         
-     &                           * (1.4 - 0.4 * co2(curyr) / 330.))     !!Modified by Arthur Hrast Essenfelder, 06/10/15
+     &                           * (1.4 - 0.4 * co2gl / 330.))          !!Modified by Arthur Hrast Essenfelder, 06/10/15
                                                                         !!to account for CO2 fertilizer effect due to climate change
 
             !! calculate maximum plant ET
