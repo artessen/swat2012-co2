@@ -60,6 +60,10 @@ If you use this code, please cite the article and this repository (see [CITATION
 
 Essenfelder, A. H., Pérez-Blanco, C. D., Mayer, A. S. (2018). Rationalizing systems analysis for the evaluation of adaptation strategies in complex human-water systems. *Earth's Future*, 6(9), 1181-1206. https://doi.org/10.1029/2018EF000826
 
+## Acknowledgements
+
+The development of `swat2012-co2` was assisted by Claude (Anthropic), see [`ACKNOWLEDGEMENTS.md`](ACKNOWLEDGEMENTS.md).
+
 ## Licence
 
 The base code is SWAT2012 revision 664, developed by the USDA Agricultural Research Service and Texas A&M AgriLife Research and distributed with its source code at [swat.tamu.edu](https://swat.tamu.edu/software/swat/). It is published there without an explicit licence, and its terms are those set by its developers. The GNU Lesser General Public License applies only to the modifications. The modifications in this repository are © 2015-2026 Arthur Hrast Essenfelder and are released under the GNU Lesser General Public License, version 2.1 or (at your option) any later version, the licence used by SWAT+. See [LICENSE](LICENSE).
